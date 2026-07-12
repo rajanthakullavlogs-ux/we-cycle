@@ -40,7 +40,7 @@ export default function Volunteer() {
           <img 
             alt="Community bicycle workshop space" 
             className="w-full h-full object-cover" 
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDLiX6rh_Ok9b87Q4hdgj1ngrYIYxlVhTT__tbw2dsxWOgQbbqhwVw2ck67Q4r4c4EOUH-1Z2uAK9ES7sQGz69C4wk3ZfoTfjBaP0A8K8yXxY5nJLLXkWwOs05AG6FhVXuX8V_fWHv0GJPG-uTWH3-Hi9AqNW2ztZ1p13Ruym1gKQMg3h3MEjBEP6VOzlrMCIvRgvhQIVpl2UF03UOZ36Ua2uFAxZMd1_DK99kUdh5qK7BUHtt2RCX"
+            src="/volunteer-image.png"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-8">
             <p className="font-subheading text-subheading text-white shadow-[4px_4px_0_rgba(0,0,0,0.1)]">Building bikes, building community.</p>
