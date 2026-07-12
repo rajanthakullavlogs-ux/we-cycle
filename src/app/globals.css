@@ -1,26 +1,116 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-secondary-fixed: #c9e6ff;
+  --color-on-primary: #ffffff;
+  --color-on-surface-variant: #3e4850;
+  --color-on-tertiary-fixed-variant: #004b6f;
+  --color-on-tertiary: #ffffff;
+  --color-on-secondary-fixed-variant: #004b6f;
+  --color-tertiary-fixed: #c9e6ff;
+  --color-primary: #00628e;
+  --color-outline-variant: #bec8d2;
+  --color-secondary-fixed-dim: #8aceff;
+  --color-on-secondary-fixed: #001e2f;
+  --color-surface-container: #efedef;
+  --color-primary-fixed-dim: #8bceff;
+  --color-on-secondary: #ffffff;
+  --color-surface-bright: #fbf9fb;
+  --color-on-tertiary-container: #fcfcff;
+  --color-on-primary-fixed-variant: #004b6f;
+  --color-surface-container-highest: #e4e2e4;
+  --color-secondary-container: #3eb7fd;
+  --color-primary-fixed: #c9e6ff;
+  --color-on-surface: #1b1b1d;
+  --color-on-background: #1b1b1d;
+  --color-inverse-primary: #8bceff;
+  --color-tertiary: #00628e;
+  --color-inverse-surface: #303032;
+  --color-on-tertiary-fixed: #001e2f;
+  --color-error-container: #ffdad6;
+  --color-inverse-on-surface: #f2f0f2;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f5f3f5;
+  --color-surface-variant: #e4e2e4;
+  --color-primary-container: #007cb2;
+  --color-surface: #fbf9fb;
+  --color-surface-dim: #dbd9dc;
+  --color-error: #ba1a1a;
+  --color-surface-tint: #006492;
+  --color-outline: #6f7881;
+  --color-on-secondary-container: #004667;
+  --color-tertiary-fixed-dim: #8aceff;
+  --color-tertiary-container: #247bac;
+  --color-on-error-container: #93000a;
+  --color-secondary: #006492;
+  --color-surface-container-high: #e9e7ea;
+  --color-on-primary-container: #fcfcff;
+  --color-on-error: #ffffff;
+  --color-background: #fbf9fb;
+  --color-on-primary-fixed: #001e2f;
+
+  /* radii */
+  --radius-DEFAULT: 0.25rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-full: 9999px;
+
+  /* spacing */
+  --spacing-base: 8px;
+  --spacing-margin-desktop: 64px;
+  --spacing-gutter: 24px;
+  --spacing-margin-mobile: 16px;
+  --spacing-container-max: 1200px;
+
+  /* fonts */
+  --font-caption: "Source Sans 3", sans-serif;
+  --font-subheading: "Roboto Slab", serif;
+  --font-display-lg: "Anton", sans-serif;
+  --font-headline-lg-mobile: "Anton", sans-serif;
+  --font-label-btn: "Roboto Slab", serif;
+  --font-body-md: "Source Sans 3", sans-serif;
+  --font-body-lg: "Source Sans 3", sans-serif;
+  --font-headline-lg: "Anton", sans-serif;
+
+  /* text- sizes (value, lineHeight) */
+  --text-caption: 14px;
+  --text-caption--line-height: 20px;
+  
+  --text-subheading: 24px;
+  --text-subheading--line-height: 32px;
+  
+  --text-display-lg: 72px;
+  --text-display-lg--line-height: 80px;
+  --text-display-lg--letter-spacing: 0.02em;
+  
+  --text-headline-lg-mobile: 36px;
+  --text-headline-lg-mobile--line-height: 44px;
+  
+  --text-label-btn: 16px;
+  --text-label-btn--line-height: 20px;
+  
+  --text-body-md: 16px;
+  --text-body-md--line-height: 24px;
+  
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  
+  --text-headline-lg: 48px;
+  --text-headline-lg--line-height: 56px;
+  --text-headline-lg--letter-spacing: 0.02em;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  .sticker-text {
+    text-shadow: 3px 3px 0 #1b1b1d, -1px -1px 0 #1b1b1d, 1px -1px 0 #1b1b1d, -1px 1px 0 #1b1b1d, 1px 1px 0 #1b1b1d;
+  }
+  .recycle-bg {
+    background-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="%2300628e" stroke-width="2" opacity="0.05" xmlns="http://www.w3.org/2000/svg"><path d="M17 2l4 4-4 4M7 22l-4-4 4-4M21 6v5a2 2 0 0 1-2 2H5M3 18v-5a2 2 0 0 1 2-2h14"/></svg>');
+    background-size: 100px 100px;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-surface);
+  color: var(--color-on-surface);
 }

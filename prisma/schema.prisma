@@ -1,0 +1,59 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String?
+  message   String
+  createdAt DateTime @default(now())
+}
+
+model BikeDonation {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  bikeType  String
+  condition String
+  notes     String?
+  createdAt DateTime @default(now())
+}
+
+model FinancialDonation {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  amount    Float
+  frequency String
+  createdAt DateTime @default(now())
+}
+
+model BikeRequest {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  reason    String
+  height    String?
+  createdAt DateTime @default(now())
+}
+
+model VolunteerApplication {
+  id           String   @id @default(cuid())
+  name         String
+  email        String
+  phone        String?
+  availability String
+  skills       String?
+  createdAt    DateTime @default(now())
+}
