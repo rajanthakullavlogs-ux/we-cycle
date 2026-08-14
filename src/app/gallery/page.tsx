@@ -1,21 +1,17 @@
 import AnimatedSection from "@/components/AnimatedSection";
 import Image from "next/image";
+import { prisma } from "@/lib/db";
 
-export default function GalleryPage() {
-  const images = [
-    { src: "/gallery/gallery-1.jpg", alt: "We-Cycle Workshop" },
-    { src: "/gallery/gallery-2.jpg", alt: "Happy bike recipient" },
-    { src: "/gallery/gallery-3.jpg", alt: "Community member with new bike" },
-    { src: "/gallery/gallery-4.jpg", alt: "Happy bike recipient with green bike" },
-    { src: "/gallery/gallery-5.jpg", alt: "Workshop repairs" },
-    { src: "/gallery/gallery-6.jpg", alt: "Organized bikes in workshop" },
-    { src: "/gallery/gallery-7.jpg", alt: "Vintage bikes ready for repair" },
-    { src: "/gallery/gallery-8.jpg", alt: "Bike mechanic fixing a road bike" },
-    { src: "/gallery/gallery-9.png", alt: "Happy community members with supplies" },
-    { src: "/gallery/gallery-10.jpg", alt: "Happy girl with yellow bike" },
-    { src: "/gallery/gallery-11.jpg", alt: "Couple showing off their new bikes" },
-    { src: "/gallery/gallery-12.png", alt: "We-Cycle team at a community event" },
-  ];
+export const dynamic = "force-dynamic";
+
+export const metadata = {
+  title: "Photo Gallery | We-Cycle",
+};
+
+export default async function GalleryPage() {
+  const images = await prisma.galleryItem.findMany({
+    orderBy: { order: "asc" },
+  });
 
   return (
     <div className="bg-surface min-h-screen">
@@ -34,20 +30,29 @@ export default function GalleryPage() {
       {/* Gallery Grid */}
       <section className="py-24 px-margin-mobile md:px-margin-desktop">
         <div className="max-w-container-max mx-auto">
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-            {images.map((image, index) => (
-              <AnimatedSection key={index} direction="up" delay={0.1 * (index % 3)}>
-                <div className="relative h-64 md:h-80 rounded-2xl overflow-hidden group shadow-sm border border-surface-variant">
-                  <Image 
-                    src={image.src} 
-                    alt={image.alt} 
-                    fill 
-                    className="object-cover group-hover:scale-105 transition-transform duration-500" 
-                  />
-                </div>
-              </AnimatedSection>
-            ))}
-          </div>
+          {images.length === 0 ? (
+            <div className="text-center py-16 text-on-surface-variant">
+              No gallery images found.
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+              {images.map((image, index) => (
+                <AnimatedSection key={image.id} direction="up" delay={0.1 * (index % 3)}>
+                  <div className="relative h-64 md:h-80 rounded-2xl overflow-hidden group shadow-sm border border-surface-variant bg-surface-container">
+                    <Image
+                      src={image.imageSrc}
+                      alt={image.title}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                      <p className="text-white text-sm font-semibold">{image.title}</p>
+                    </div>
+                  </div>
+                </AnimatedSection>
+              ))}
+            </div>
+          )}
         </div>
       </section>
     </div>

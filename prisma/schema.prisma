@@ -57,3 +57,59 @@ model VolunteerApplication {
   skills       String?
   createdAt    DateTime @default(now())
 }
+
+model Admin {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+model ImpactStat {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  label       String
+  value       Int
+  suffix      String?
+  description String?
+  updatedAt   DateTime @updatedAt
+}
+
+model PartnerCategory {
+  id          String    @id @default(cuid())
+  name        String
+  description String?
+  order       Int       @default(0)
+  partners    Partner[]
+  createdAt   DateTime  @default(now())
+}
+
+model Partner {
+  id         String          @id @default(cuid())
+  name       String
+  subtitle   String?
+  tag        String
+  icon       String
+  categoryId String
+  category   PartnerCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  createdAt  DateTime        @default(now())
+}
+
+model GalleryItem {
+  id        String   @id @default(cuid())
+  title     String
+  imageSrc  String
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+model NewsArticle {
+  id        String   @id @default(cuid())
+  title     String
+  category  String
+  date      String
+  excerpt   String
+  content   String
+  image     String
+  createdAt DateTime @default(now())
+}

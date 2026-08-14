@@ -32,12 +32,15 @@ export default function Footer() {
           </div>
           
           <div className="flex flex-col space-y-3">
-            <h4 className="font-headline-lg text-headline-lg-mobile md:text-[24px] text-on-surface mb-2">Legal</h4>
+            <h4 className="font-headline-lg text-headline-lg-mobile md:text-[24px] text-on-surface mb-2">Legal & Admin</h4>
             <Link href="/" className="text-on-surface-variant hover:text-primary focus-within:ring-2 focus-within:ring-primary hover:translate-x-1 transition-transform duration-200">
               Privacy Policy
             </Link>
             <Link href="/" className="text-on-surface-variant hover:text-primary focus-within:ring-2 focus-within:ring-primary hover:translate-x-1 transition-transform duration-200">
               Terms of Service
+            </Link>
+            <Link href="/admin/login" className="text-on-surface-variant hover:text-primary focus-within:ring-2 focus-within:ring-primary hover:translate-x-1 transition-transform duration-200">
+              Admin Portal
             </Link>
           </div>
         </div>
