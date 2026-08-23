@@ -8,11 +8,19 @@ import { prisma } from "@/lib/db";
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  const [impactStats, galleryItems, latestNews] = await Promise.all([
-    prisma.impactStat.findMany(),
-    prisma.galleryItem.findMany({ orderBy: { order: "asc" }, take: 3 }),
-    prisma.newsArticle.findMany({ orderBy: { createdAt: "desc" }, take: 2 }),
-  ]);
+  let impactStats: Array<{ key: string; value: number; suffix?: string | null }> = [];
+  let galleryItems: Array<{ id: string; title: string; imageSrc: string }> = [];
+  let latestNews: Array<{ id: string; title: string; category: string; date: string; excerpt: string; image: string }> = [];
+
+  try {
+    [impactStats, galleryItems, latestNews] = await Promise.all([
+      prisma.impactStat.findMany().catch(() => []),
+      prisma.galleryItem.findMany({ orderBy: { order: "asc" }, take: 3 }).catch(() => []),
+      prisma.newsArticle.findMany({ orderBy: { createdAt: "desc" }, take: 2 }).catch(() => []),
+    ]);
+  } catch {
+    // Graceful fallback for initial serverless spin-up
+  }
 
   const getStat = (key: string, fallbackVal: number, fallbackSuffix = "") => {
     const found = impactStats.find((s) => s.key === key);

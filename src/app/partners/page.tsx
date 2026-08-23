@@ -9,14 +9,20 @@ export const metadata = {
 };
 
 export default async function Partners() {
-  const groupedAgencies = await prisma.partnerCategory.findMany({
-    include: {
-      partners: {
-        orderBy: { createdAt: "asc" },
+  let groupedAgencies: Array<{ id: string; name: string; description: string | null; partners: Array<{ id: string; name: string; subtitle: string | null; tag: string; icon: string }> }> = [];
+
+  try {
+    groupedAgencies = await prisma.partnerCategory.findMany({
+      include: {
+        partners: {
+          orderBy: { createdAt: "asc" },
+        },
       },
-    },
-    orderBy: { order: "asc" },
-  });
+      orderBy: { order: "asc" },
+    });
+  } catch {
+    groupedAgencies = [];
+  }
 
   const totalPartners = groupedAgencies.reduce((sum, cat) => sum + cat.partners.length, 0);
 
