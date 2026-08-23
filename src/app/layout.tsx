@@ -6,6 +6,9 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "We-Cycle | Rebuilding Lives, One Bike at a Time",
   description: "Empowering our community by providing reliable transportation through recycled bicycles.",
+  icons: {
+    icon: "/icon.png",
+  },
 };
 
 export default function RootLayout({
